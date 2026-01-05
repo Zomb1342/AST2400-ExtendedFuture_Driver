@@ -1,0 +1,211 @@
+;===============================================================================
+; ASPEED Graphics Linux DRM Driver Release Notes
+;===============================================================================
+You can reference the table below to find available resources for your
+distribution. If there is installation failure, please run "uname -r"
+to make sure the kernel version matched.
+
+ ┌───────────────────────┬─────────────────────────────────────────────────┐
+ │    Distribution       │ Package                                         │
+ └─────────────┬─────────┼─────────────────────────────────────────────────┘
+    Ubuntu     │ 24.04.0 │ DKMS/ast-drm-linux6.5.deb
+               │ 22.04.4 │ (Supports linux kernel 6.5 ~ 6.x)
+               ├─────────┼─────────────────────────────────────────────────
+               │ 20.04.6 │ DKMS/ast-drm-linux5.15.deb
+               ├─────────┼─────────────────────────────────────────────────
+               │ 18.04.6 │ DKMS/ast-drm-linux5.4.deb
+  ─────────────┼─────────┼─────────────────────────────────────────────────
+               │   9.4   │ SRPMS/ast-drm-[version]-rhel94.src.rpm
+               ├─────────┼─────────────────────────────────────────────────
+               │   8.10  │ SRPMS/ast-drm-[version]-rhel810.src.rpm
+               ├─────────┼─────────────────────────────────────────────────
+               │   9.2   │ SRPMS/ast-drm-[version]-rhel92.src.rpm
+               │   8.8   │
+               ├─────────┼─────────────────────────────────────────────────
+  Redhat/CentOS│   9.0   │ SRPMS/ast-drm-[version]-rhel90.src.rpm
+  Rocky/Oracle │   8.6   │
+               ├─────────┼─────────────────────────────────────────────────
+               │   8.4   │ RPMS/ast-drm-4.18.0-305.el8.x86_64.rpm
+               │         │ SRPMS/ast-drm-[version]-rhel84.src.rpm
+               ├─────────┼─────────────────────────────────────────────────
+               │   8.2   │ Last driver version: 1.14.1
+               ├─────────┼─────────────────────────────────────────────────
+               │   7.9   │ Last driver version: 1.13.3
+               ├─────────┼─────────────────────────────────────────────────
+               │ 7.6~7.8 │ Last driver version: 1.11.3
+               ├─────────┼─────────────────────────────────────────────────
+               │ 7.0~7.5 │ Last driver version: 1.10
+  ─────────────┼─────────┼─────────────────────────────────────────────────
+  CentOS Stream│   9     │ SRPMS/ast-drm-[version]-cent9.src.rpm
+               │         │ (Tested with CentOS Stream 9 20230911 ~ )
+  ─────────────┼─────────┼─────────────────────────────────────────────────
+    OpenSUSE   │  15.6   │ SRPMS/ast-drm-[version]-sles15.6.src.rpm
+               ├─────────┼─────────────────────────────────────────────────
+               │  15.5   │ SRPMS/ast-drm-[version]-sles15.5.src.rpm
+               ├─────────┼─────────────────────────────────────────────────
+               │  15.4   │ Last driver version: 1.14.2
+               ├─────────┼─────────────────────────────────────────────────
+               │  15.3   │ Last driver version: 1.13.4
+  ─────────────┼─────────┼─────────────────────────────────────────────────
+     Debian    │    12   │ DKMS/ast-drm-deb12.deb
+               ├─────────┼─────────────────────────────────────────────────
+               │    11   │ DKMS/ast-drm-deb11.deb
+               ├─────────┼─────────────────────────────────────────────────
+               │   8~10  │ Last driver version: 1.10
+  ─────────────┼─────────┼─────────────────────────────────────────────────
+   OpenAnolis  │   8.8   │ RPMS/ast-drm-5.10.134.an8.x86_64.rpm
+      ANCK     │         │ SRPMS/ast-drm-[version]-an86_5.src.rpm
+  ─────────────┴─────────┴─────────────────────────────────────────────────
+
+* Life Cycle:
+ - RHEL: https://access.redhat.com/support/policy/updates/errata
+ - Ubuntu: https://ubuntu.com/about/release-cycle#ubuntu-kernel-release-cycle
+ - OpenSuse: https://en.opensuse.org/Lifetime
+
+v.1.14.04: (2024.07.15)
+01.[New] Add timings, 1280x720 and 1280x960.
+02.[Bug] Fix gdm crash when timing switch on ubuntu 24.04.
+03.[New] Release source for linux kernel 6.6.
+
+v.1.14.03: (2024.03.26)
+01.[New] Support on ubuntu 24.04.0/22.04.4, RHEL 8.10/9.4, OpenSUSE 15.6.
+02.[Bug] Fix auto installation NG on openSUSE 15.5.
+03.[Bug] Fix potential lockup on using DP.
+
+v.1.14.02: (2023.10.09)
+01.[New] Support on Debian 12.
+02.[Bug] Avoid video scramble during resolution change.
+
+v.1.14.01: (2023.07.09)
+01.[New] Support on RHEL 8.8/9.2.
+02.[Update] Update CentOS Stream 8/9 to latest
+03.[Bug] Fix NG in v1.14.0 for chips older than AST2500.
+
+v.1.14.00: (2023.04.09)
+01.[New] Support on ubuntu 23.04.0
+02.[New] Support on OpenSUSE 15.5
+03.[Bug] Refine reg-access to avoid infinite-loop
+04.[Bug] Fix ast2600 could block 30 sec at resume of S3/S4
+----------------------------------------------------------------------
+v.1.13.04: (2023.02.09)
+01.[New] Support on Debian 11.
+02.[New] Support on ubuntu 22.04.2/22.10
+03.[New] Add source for LTS linux kernel, 4.19/5.4/5.10/6.1, into release.
+04.[Bug] Fix compatibility for ARM
+v.1.13.03: (2022.11.22)
+01.[Bug] Fix no display at WayLand after resume from screen blank.
+02.[New] Show version in 'modinfo'
+03.[New] Refine rpm's spec to integrate rebuild image into rpm
+04.[New] Support CentOS Stream 8/9
+05.[Bug] Fix display switches to default resolution after resume from S3 if DP only.
+v.1.13.02: (2022.10.12)
+01.[New] Support on OpenAnolis
+02.[Bug] Fix cursor broken after resume
+v.1.13.01: arcsung@063022
+01.[New] Support on SLES15 SP4
+02.[New] Support RHEL 9.0
+v.1.13.00: arcsung@052122
+01.[New] Support Ubuntu 22.04 for kernel version 5.15
+02.[New] Support RHEL 8.6
+----------------------------------------------------------------------
+v.1.12.03: arcsung@012421
+01.[New] Support Ubuntu 20.04 for kernel version 5.13
+v.1.12.02: arcsung@092321
+01.[New] Support Ubuntu 20.04 for kernel version 5.11
+v.1.12.01: arcsung@081221
+01.[New] Support on SLES15 SP3
+02.[Bug] Fix the high resolutions be filtered on SDK 7.0.1
+03.[Bug] The linux version above 5.6, avoid flash screen when screen power on.
+v.1.12.00: arcsung@032621
+01.[New] Add function for waiting DRAM initiated.
+02.[New] Support ite66121 on AST2500
+03.[Bug] Fix 1600x900 on DP
+04.[New] Support on RHEL8.4
+----------------------------------------------------------------------
+v.1.11.03: arcsung@110420
+01.[New] Reversion with GOP driver
+02.[New] Support on RHEL7.9
+03.[New] Support DP on AST2600
+v.1.11.00: arcsung@052220
+01.[New] Support on RHEL8.2
+02.[New] Support on RHEL7.8
+v.1.10.04: ycchen@010920
+01.[New] Support on RHEL8.1
+v.1.10.03: ycchen@081519
+01.[New] Support on RHEL8
+02.[New] Support on SLES15 SP1
+03.[New] Support on Fedora 30 (SRPM only)
+04.[New] Support on RHEL7.7
+v.1.10.01: ycchen@050919
+01.[Bug][AST2300] Fixed CVE issue on AST2300
+v.1.10.00: ycchen@041519
+01.[Bug][DP501] Fixed CVE for DP501
+02.[New] Support SLES 12.4
+----------------------------------------------------------------------
+v.1.09.02: ycchen@010219
+01.[New] Support 1600x900 with 108MHz PCLK
+02.[Bug] Fixed 1920x1080 Sync. Polarity Issue
+v.1.09.01: ycchen@112018
+01.[Bug] Refine Reading EDID routines
+02.[Bug] Fixed Scrolling slow issue with legacy install
+03.[New] Support RHEL/CentOS 7.6
+v.1.09.00: ycchen@102618
+01.[Bug] Fixed Reading EDID unstable issue
+02.[Bug] Fxied cusor may disappear issue
+----------------------------------------------------------------------
+v.1.08.01: ycchen@10/16/18
+01.[New] Support SLES15
+02.[Bug] Fixed change resolution cause display abnormal on KDE Desktop Environment on OpenSUSE15
+----------------------------------------------------------------------
+v.1.08.00: ycchen@052818
+01.[Bug][AST2500] Modify DRAM settings by H/W request
+02.[New] Support RHEL/CentOS 7.5
+----------------------------------------------------------------------
+v.1.07.00: ycchen@033018
+01.[Bug] Fixed linux boot cause system hanged issue with v106 driver
+----------------------------------------------------------------------
+v.1.06.02: ycchen@012918
+01.[Bug] Fixed 1280x800 w/o RB mode display issue
+v.1.06.01: ycchen@012218
+01.[New] Support SLES12 SP3
+v.1.06.00: ycchen@112317
+01.[New] Support RHEL/CentOS 7.4
+02.[Bug][AST2500] Fix stress test failed if alert #EXTRST to low
+03.[Bug][AST2500] disable fast reset after DRAM initial by H/W request
+----------------------------------------------------------------------
+v.1.04.00: ycchen@060517
+01.[New] Sync Bens' patches on 2017/02/24
+   [Bug] Fixed AST2400 POST failed without BMC fw or VBIOS
+02.[New][AST2500] Modify DRAM Settings by H/W request (2017_03_30)
+03.[Bug][AST2500+DP501] Support AST2500 + DP501
+----------------------------------------------------------------------
+v.1.03.06:ycchen@042417
+01.[New] Support SLES12 SP2
+v.1.03.04: ycchen@011117
+01.[New] Support RHEL/CentOS 7.3
+v.1.03.03: ycchen@102116
+01.[Bug] Fixed linux boot cause system hanged issue
+02.[Bug] [AST2500] Fixed USB unknown device issue
+03.[Bug] [AST2500] Fixed failed to initial DRAM if enable GPIOZ7
+----------------------------------------------------------------------
+v.1.02.06: ycchen@022416
+01.[Bug] [AST2500] Fixed pm-hibernate failed issue
+02.[Bug] Fixed DPMS setting incorrect issue
+v.1.02.05: ycchen@123015
+01.[New] Support RHEL/CentOS 7.2 x86_64
+02.[New] [AST2300/2400/2500] Modify DRAM Settings by H/W request
+03.[Bug] Fixe failed to read EDID sometimes
+v.1.02.02: ycchen@091015
+01.[New] [AST2400/2300] Support DRAM Auto Sizing in VGA only mode
+02.[New] Support 1152x864 75Hz
+03.[Bug] [AST2400/2300] Fixed Resume from S3 Failed in VGA only mode
+04.[New] Add options for inhibit P2A Access
+05.[New] [AST2400/2500] Support 25MHz V-PLL reference Clock
+06.[New] Support AIP200
+----------------------------------------------------------------------
+v.1.1.5: ycchen@060415
+01.[New] Support RHEL7.1
+02.[New] Support AST2500
+v.1.0.0: ycchen@090914
+01.[New] first release for RHEL7 x86_64 support
+
